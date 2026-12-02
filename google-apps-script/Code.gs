@@ -13,6 +13,11 @@ var SHEET_NAME = 'DB';
 // EMAIL ROUTING MAP
 // =====================================================
 function getRecipientEmail(inquiry, country) {
+  // B2B USA wholesale catalog (/en/b2b-usa/) pricing and sample requests
+  if (inquiry === 'b2b-usa') {
+    return 'jluidvinovsky@confiteca.com';
+  }
+
   if (inquiry === 'careers') {
     return 'careers@confiteca.com';
   }
@@ -270,6 +275,7 @@ function sendEmailNotification(data, cvUrl) {
     'press': 'Press/Media',
     'careers': 'Careers',
     'feedback': 'Feedback',
+    'b2b-usa': 'B2B USA Pricing Request',
     'other': 'Other'
   };
 

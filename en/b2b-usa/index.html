@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confiteca Wholesale USA</title>
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Lilita+One&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a buyer's sell sheet that tastes like the candy; facts first, flavor in colour and type.
+   IDEA: the page re-flavours itself per line (Dr. Look lab, SuperHyper Sour acid, SuperHyper Hot chili), like a retail shelf talker.
+   PICTURE: each line's real pack formats standing on a shelf; real scannable UPC-A barcodes on every SKU.
+   COLOUR and TYPE: Dr. Look electric blue, bubblegum, yolk yellow in Lilita One; Sour acid yellow + deep green, Hot chili + ember in Anton; Onest body.
+   LAYOUT: sticky brand tabs, full-bleed brand hero, SKU cards, pallet/logistics table, pricing request form. */
+:root{color-scheme:light;--bg:#ffffff;--ink:#16131f;--mute:#5b5868;--line:#e4e2ea;--card:#ffffff;
+  --brand:#00c1f3;--brand2:#0a4f9e;--acc:#e92629;--accInk:#fff;--on:#04233f;--tint:#e6f8fe;--disp:"Lilita One",system-ui,sans-serif;--dispTrack:0}
+
+body[data-line=sour]{--brand:#86bc40;--brand2:#010101;--acc:#faed36;--accInk:#010101;--on:#010101;--tint:#f3f8e6;--disp:"Anton",Impact,sans-serif;--dispTrack:.01em}
+body[data-line=hot]{--brand:#010101;--brand2:#e92629;--acc:#faed36;--accInk:#010101;--on:#ffffff;--tint:#f6efe9;--disp:"Anton",Impact,sans-serif;--dispTrack:.01em}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Onest",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+pre,.scroll{overflow-x:auto}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.draft{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:6px 16px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font-weight:700;margin-right:auto;font-size:15px}
+.logo{display:flex;align-items:center;gap:12px}.logo img{height:30px;width:auto;display:block}.logo span{border-left:1px solid var(--line);padding-left:12px;line-height:1.25}
+.logo small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-weight:700}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cta{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--brand2);color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.hero{background:var(--brand);color:var(--on);overflow:clip}
+body[data-line=drlook] .hero{background:#00b4e6 url(assets/img/bg-drlook-pattern.webp) 0 0/440px auto repeat}
+body[data-line=drlook] #inquire{background:#00b4e6 url(assets/img/bg-drlook-pattern.webp) 0 0/440px auto repeat}
+body[data-line=sour] .hero{background:#00a650 url(assets/img/bg-sour.webp) center 35%/cover}
+body[data-line=hot] .hero{background:linear-gradient(90deg,rgb(1 1 1/.85) 0,rgb(1 1 1/.55) 38%,rgb(1 1 1/0) 62%),#010101 url(assets/img/bg-hot.webp) right 30%/cover}
+body[data-line=sour] .usps li,body[data-line=hot] .usps li{box-shadow:0 2px 0 #010101}
+#inquire{background:var(--brand)}
+#inquire>.wrap{background:#fff;border-radius:24px;padding:clamp(20px,4vw,48px);box-shadow:0 20px 50px rgb(0 0 0/.18)}
+body[data-line=sour] #inquire,body[data-line=hot] #inquire{background:#010101 url(assets/img/bg-manifesto.webp) center/cover}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.x-unused{font-family:var(--disp);letter-spacing:var(--dispTrack);font-size:clamp(56px,9vw,120px);line-height:.92;margin:0 0 14px;font-weight:400}
+.hero p{max-width:34em;margin:0 0 18px;font-size:17px}
+.flav[hidden]{display:none}.flav{display:flex;gap:6px;margin:0 0 20px}
+.flav button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:none;color:var(--on);font-weight:700;cursor:pointer}
+.flav button[aria-pressed=true]{background:var(--on);color:var(--brand)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;padding:16px 0 0;border-top:2px solid color-mix(in srgb,var(--on) 35%,transparent)}
+.facts div{display:flex;flex-direction:column}
+.facts dt{font-size:13px;opacity:.8}.facts dd{margin:0;font-weight:700;font-size:20px;white-space:nowrap}
+.usps{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.usps li{background:var(--acc);color:var(--accInk);border-radius:8px;padding:4px 12px;font-weight:700;font-size:14px}
+.logo-h{margin:0 0 14px;line-height:0}.logo-h img{height:clamp(110px,16vw,190px);width:auto;max-width:100%;filter:drop-shadow(0 8px 18px rgb(0 0 0/.25))}
+.stage{position:relative;height:clamp(300px,40vw,520px);isolation:isolate}
+.stage .glow{position:absolute;left:50%;bottom:4%;width:105%;aspect-ratio:1.6;translate:-50% 0;background:radial-gradient(closest-side,var(--glowc,rgb(255 255 255/.6)),transparent);z-index:0;pointer-events:none}
+.stage .floor{position:absolute;left:8%;right:8%;bottom:0;height:9%;background:radial-gradient(closest-side,rgb(0 0 0/.42),transparent);z-index:0}
+.stage .lab{position:absolute;inset:0 2% 14% 2%;border:6px solid #fff;border-radius:28px;background:#2a3f9e url(assets/img/bg-lab.webp) center 32%/cover;box-shadow:0 18px 40px rgb(4 35 63/.3);z-index:0}
+.stage .lab::after{content:"";position:absolute;inset:0;border-radius:22px;background:radial-gradient(60% 50% at 50% 70%,rgb(120 230 255/.45),transparent)}
+.it{position:absolute;left:var(--x);bottom:var(--y);width:var(--w);z-index:var(--z);translate:-50% 0;rotate:var(--r,0deg);border:0;background:none;padding:0;cursor:pointer;color:inherit}
+.it img{width:100%;display:block;filter:drop-shadow(0 16px 14px rgb(0 0 0/.38));transition:scale .25s ease,filter .25s}
+.it:hover,.it:focus-visible{z-index:9}
+.it:hover img,.it:focus-visible img{scale:1.08;filter:drop-shadow(0 22px 18px rgb(0 0 0/.45)) brightness(1.06)}
+.it .tag{position:absolute;left:50%;top:-6px;translate:-50% -100%;rotate:calc(var(--r,0deg) * -1);white-space:nowrap;background:#fff;color:#010101;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;box-shadow:0 4px 12px rgb(0 0 0/.2);opacity:0;transition:opacity .2s;pointer-events:none}
+.it:hover .tag,.it:focus-visible .tag{opacity:1}
+body[data-line=drlook]{--glowc:rgb(255 255 255/.0)}
+body[data-line=sour]{--glowc:rgb(255 252 170/.85)}
+body[data-line=hot]{--glowc:rgb(255 170 40/.75)}
+@media(prefers-reduced-motion:no-preference){
+ .it{animation:pop .7s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:var(--d)}
+ .it.fl img{animation:float 3.6s ease-in-out infinite alternate;animation-delay:var(--d)}
+ .stage .glow{animation:pulse 3s ease-in-out infinite alternate}
+}
+@keyframes pop{from{opacity:0;scale:.5;translate:-50% 30px}}
+@keyframes float{to{translate:0 -16px;rotate:6deg}}
+@keyframes pulse{to{opacity:.7;scale:1.05}}
+.dist{margin:14px 0 0;font-size:14px;opacity:.85}
+h2{font-family:var(--disp);letter-spacing:var(--dispTrack);font-weight:400;font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.shot{background:var(--tint);aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.shot img{width:100%;height:100%;object-fit:contain}
+.shot{aspect-ratio:1/1}.shot img{padding:6%;filter:drop-shadow(0 8px 10px rgb(0 0 0/.18))}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0}
+.thumbs button{flex:none;width:56px;height:56px;border-radius:10px;border:2px solid var(--line);background:var(--tint);padding:4px;cursor:pointer}
+.thumbs button[aria-pressed=true]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+.thumbs .vt{position:relative;background:#010101}.thumbs .vt img{object-fit:cover;border-radius:6px;opacity:.85}
+.thumbs .vt::after{content:"";position:absolute;left:50%;top:50%;translate:-40% -50%;border:9px solid transparent;border-left:14px solid #fff;filter:drop-shadow(0 1px 2px rgb(0 0 0/.6))}
+.shot video{width:100%;height:100%;object-fit:contain;background:#010101;display:block}
+.desc{margin:0;font-size:15px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;border-radius:6px;padding:2px 8px;background:var(--tint);border:1px solid var(--line)}
+.ingr{font-size:14px;color:var(--mute);margin:6px 0 0}
+.shot .ph{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute)}
+.body{padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{margin:0;font-size:20px;line-height:1.2}
+.lbl{font-size:13px;color:var(--mute);margin:-6px 0 0}
+.pack{margin:0;font-weight:500}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bc{display:flex;flex-wrap:wrap;gap:10px;background:#fff;border-radius:10px;padding:10px;border:1px solid var(--line)}
+.bc figure{margin:0;flex:1 1 120px;color:#000;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.bc svg{width:100%;height:46px;display:block}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+details .kv{margin-top:8px}
+details h4{margin:14px 0 2px;font-size:14px}
+.tools{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ghost{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);font-weight:700;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+thead th{font-weight:700;border-bottom:2px solid var(--ink);vertical-align:bottom}
+.alt{background:var(--tint)}
+.alt th:first-child,.alt td:first-child{background:var(--tint)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font-size:16px;min-height:44px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.full{grid-column:1/-1}
+fieldset{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+legend{font-weight:500;padding:0 6px}
+fieldset label{flex-direction:row;align-items:center;font-weight:400;min-height:36px}
+fieldset input{min-height:0;width:20px;height:20px}
+.done{grid-column:1/-1;background:var(--tint);border-radius:12px;padding:16px;display:none}
+.done.on{display:block}
+.done pre{white-space:pre-wrap;font-size:14px;margin:10px 0}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}body[data-line=hot] .hero{background:linear-gradient(180deg,rgb(1 1 1/.8) 0,rgb(1 1 1/.6) 60%,rgb(1 1 1/.2) 100%),#010101 url(assets/img/bg-hot.webp) center/cover}.stage{height:clamp(280px,78vw,420px);margin:8px 0 28px}}
+@media(max-width:600px){form{grid-template-columns:1fr}.logo small{display:none}.logo img{height:24px}table{font-size:13px}}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}}
+</style>
+</head>
+<body data-line="drlook">
+<nav><div class="wrap">
+  <div class="logo"><img src="assets/img/logo-confiteca.webp" alt="Confiteca" width="150" height="34"><span>Wholesale USA<small>For retail buyers and distributors</small></span></div>
+  <div class="tabs" role="tablist" aria-label="Brand">
+    <button class="tab" role="tab" id="t-drlook" data-go="dr-look">Dr. Look</button>
+    <button class="tab" role="tab" id="t-sh" data-go="sour">Super Hyper</button>
+  </div>
+  <a class="cta" href="#inquire">Request pricing</a>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1 class="logo-h"><img id="hLogo" alt=""></h1>
+    <div class="flav" id="flav" hidden>
+      <button data-go="sour" aria-pressed="false">Sour</button>
+      <button data-go="hot" aria-pressed="false">Hot</button>
+    </div>
+    <p id="hIntro"></p>
+    <dl class="facts" id="hFacts"></dl>
+    <ul class="usps" id="hUsp"></ul>
+    <p class="dist">US distribution: Mazuma Trading Co., Chicago, IL</p>
+  </div>
+  <div class="stage" id="shelf" aria-label="Product line-up"></div>
+</div></header>
+
+<main>
+<section class="band" id="products"><div class="wrap">
+  <h2 id="pTitle"></h2>
+  <p class="lede">Every SKU with its unit and case barcodes, pack configuration and shelf life. Open full specs for inner pack, case and pallet details.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band alt" id="logistics"><div class="wrap">
+  <div class="tools">
+    <div><h2>Case and pallet specs</h2><p class="lede" style="margin:0">Dimensions in inches (H × W × D), weights in pounds.</p></div>
+    <button class="ghost" id="copyCsv">Copy as CSV</button>
+  </div>
+  <div class="scroll"><table id="tbl"></table></div>
+</div></section>
+
+<section class="band" id="inquire"><div class="wrap">
+  <h2>Request pricing and samples</h2>
+  <p class="lede">Tell us about your stores and which SKUs you're interested in. Cost and MSRP are shared on request.</p>
+  <form id="form" novalidate>
+    <label>Your name<input name="name" id="f-name" required autocomplete="name"></label>
+    <label>Company<input name="company" id="f-company" required autocomplete="organization"></label>
+    <label>Work email<input name="email" id="f-email" type="email" required autocomplete="email"></label>
+    <label>Business type<select name="type" id="f-type"><option>Retailer</option><option>Distributor or wholesaler</option><option>Convenience or c-store chain</option><option>Online retailer</option><option>Other</option></select></label>
+    <label>Number of stores<input name="stores" id="f-stores" inputmode="numeric"></label>
+    <label>Request<select name="want" id="f-want"><option>Pricing</option><option>Samples</option><option>Pricing and samples</option></select></label>
+    <fieldset class="full" id="f-skus"><legend>SKUs of interest</legend></fieldset>
+    <label class="full">Notes<textarea name="notes" id="f-notes" rows="4"></textarea></label>
+    <div class="full"><button class="cta" type="submit" id="sendBtn">Send request</button> <span id="ferr" role="alert" style="color:var(--brand2);margin-left:10px"></span></div>
+    <div class="done" id="done" aria-live="polite"><strong id="doneTitle">Request sent.</strong> <span id="doneText">Our US sales team will reply to your work email within 2 business days.</span><pre id="sum"></pre><button type="button" class="ghost" id="copySum">Copy request</button></div>
+  </form>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <span><img src="assets/img/logo-confiteca.webp" alt="Confiteca" style="height:22px;width:auto;vertical-align:middle;margin-right:8px">Confiteca C.A., Quito, Ecuador. Distributed in the US by Mazuma Trading Co., Chicago, IL. Dr. Look and Super Hyper are Confiteca trademarks.</span>
+  <span>Specs from the RangeMe submission file and current packaging.</span>
+</div></footer>
+
+<script>
+{
+const P=[{"line":"sour","brand":"Super Hyper Sour","name":"5 Gumball Tube","shape":"tube","pack":"24 tubes per display, 6 displays per case","label":"S.H.Sour 5 GumBalls Assorted 3.5g D 5X24X6","sku":694405,"cat":"Gum & Mints","usp":["Extreme Sour Bubble Gum","Sour Bubble Gum & Lollipops","Intense & Unexpected Sour Experience"],"upc":["850087287005"],"gtin":"10850087287248","shelf":18,"net":null,"unit":[4.3,0.8,0.8],"perCase":6,"case":[7.9,9.4,11.8],"caseLb":5.6,"caseCuFt":0.51,"ti":16,"hi":5,"pallet":80,"inner":24,"innerUpc":["850087287241"],"innerDim":[2.6,6.9,4.1],"innerOz":14.8,"origin":"Ecuador","avail":"YES","cold":"YES","storage":"Refrigerated","img":[["assets/img/694405-0.webp","Tubes"],["assets/img/sh-ball-sour-nk.webp","Unwrapped gumball"],["assets/img/694405-1.webp","Display"],["assets/img/694405-2.webp","Back of pack"],["assets/img/694405-3.webp","Case"]],"desc":"Sour bubble gum filled with sour powder. Five pieces per tube in assorted flavors.","flavors":"Cherry, Blue Raspberry, Green Apple","unitWt":"0.62 oz (17.5 g) tube","dispWt":"14.82 oz (420 g) per display","ingr":"Sugar, corn syrup, gum base, citric acid, artificial flavor, glycerin, soy lecithin. Contains soy.","vid":["assets/video/video-superhyper.mp4","assets/img/poster-superhyper.webp"]},{"line":"sour","brand":"Super Hyper Sour","name":"XL Gumballs, 12-Count Bag","shape":"bag","pack":"12 bags per case","label":"S. H Sour GumBalls Assorted 8g S x12x12","sku":694362,"cat":"Hard Candy & Lollipops","usp":["Extreme Sour Bubble Gum","Sour Bubble Gum & Lollipops","Intense & Unexpected Sour Experience"],"upc":["850087287029"],"gtin":"10850087287408","shelf":18,"net":null,"unit":[2.0,1.6,0.8],"perCase":12,"case":[6.9,7.9,12.6],"caseLb":2.5,"caseCuFt":0.4,"ti":18,"hi":6,"pallet":108,"inner":12,"innerUpc":["850087287401"],"innerDim":[6.3,2.4,5.1],"innerOz":3.4,"origin":"Ecuador","avail":"YES","cold":"YES","storage":"Refrigerated","img":[["assets/img/694362-0.webp","Bag"],["assets/img/sh-ball-sour-nk.webp","Unwrapped gumball"],["assets/img/694362-1.webp","Pieces"],["assets/img/694362-2.webp","Back of bag"],["assets/img/694362-3.webp","Case"]],"desc":"Individually wrapped XL sour bubble gum filled with sour powder, in a resealable stand-up bag.","flavors":"Watermelon, Mango, Passion Fruit","unitWt":"12 \u00d7 0.28 oz (8 g) pieces, net wt 3.39 oz (96 g)","claims":"No artificial colors","vid":["assets/video/video-superhyper.mp4","assets/img/poster-superhyper.webp"]},{"line":"sour","brand":"Super Hyper Sour","name":"XL Gumballs, 110-Count Jar","shape":"jar","pack":"4 jars per case","label":"S.H.Sour GumBalls Assorted 8g J X110X4","sku":694364,"cat":"Hard Candy & Lollipops","usp":["Extreme Sour Bubble Gum","Sour Bubble Gum & Lollipops","Intense & Unexpected Sour Experience"],"upc":["850087287029"],"gtin":"10850087287255","shelf":18,"net":null,"unit":[2.0,1.6,0.8],"perCase":4,"case":[9.5,12.6,11.8],"caseLb":7.8,"caseCuFt":0.82,"ti":12,"hi":4,"pallet":48,"inner":110,"innerUpc":["850087287258"],"innerDim":[8.7,5.7,5.9],"innerOz":31.0,"origin":"Ecuador","avail":"YES","cold":"YES","storage":"Refrigerated","img":[["assets/img/694364-0.webp","Jar"],["assets/img/694362-1.webp","Wrapped units"],["assets/img/sh-ball-sour-nk.webp","Unwrapped gumball"],["assets/img/694364-1.webp","Back of jar"],["assets/img/694364-2.webp","Case"]],"desc":"110 individually wrapped XL sour bubble gum pieces filled with sour powder, in a countertop jar.","flavors":"Watermelon, Mango, Passion Fruit","unitWt":"110 \u00d7 0.28 oz (8 g) pieces, net wt 31.04 oz (880 g)","claims":"No artificial colors","vid":["assets/video/video-superhyper.mp4","assets/img/poster-superhyper.webp"]},{"line":"sour","brand":"Super Hyper Sour","name":"Lollipops, 6-Count Bag","shape":"pop","pack":"12 bags per case","label":"S.H. Sour Lollipop Assorted 18g S X6X12","sku":694365,"cat":"Hard Candy & Lollipops","usp":["Extreme Sour Bubble Gum","Sour Bubble Gum & Lollipops","Intense & Unexpected Sour Experience"],"upc":["850087287364"],"gtin":"10850087287378","shelf":18,"net":null,"unit":[1.1,1.1,3.8],"perCase":12,"case":[6.9,7.9,12.6],"caseLb":2.9,"caseCuFt":0.4,"ti":18,"hi":6,"pallet":108,"inner":6,"innerUpc":["850087287371"],"innerDim":[6.3,2.4,5.1],"innerOz":3.8,"origin":"Ecuador","avail":"YES","cold":"YES","storage":"Refrigerated","img":[["assets/img/694365-0.webp","Bag"],["assets/img/694365-nk.webp","Unwrapped lollipop"],["assets/img/694365-nk2.webp","Unwrapped lollipop, 2nd flavor"],["assets/img/694365-1.webp","Lollipops"],["assets/img/694365-2.webp","Back of bag"],["assets/img/694365-3.webp","Case"]],"desc":"Sour lollipops filled with sour bubble gum, in a resealable stand-up bag.","flavors":"Cherry-Grape, Passion Fruit","unitWt":"6 \u00d7 0.63 oz (18 g) lollipops, net wt 3.81 oz (108 g)","vid":["assets/video/video-superhyper.mp4","assets/img/poster-superhyper.webp"]},{"line":"sour","brand":"Super Hyper Sour","name":"8 in Gum Rope","shape":"stick","pack":"15 ropes per display, 8 displays per case","label":"S.H Sour 8in GumStick Assorted 22g D X15X8","sku":694407,"cat":"Hard Candy & Lollipops","usp":["Extreme Sour Bubble Gum","Sour Bubble Gum & Lollipops","Intense & Unexpected Sour Experience"],"upc":["850087287043"],"gtin":"20850087287276","shelf":12,"net":null,"unit":[9.1,0.6,0.6],"perCase":8,"case":[7.9,9.4,11.8],"caseLb":5.8,"caseCuFt":0.51,"ti":16,"hi":5,"pallet":80,"inner":15,"innerUpc":["850087287272"],"innerDim":[9.4,2.2,2.8],"innerOz":11.6,"origin":"Ecuador","avail":"YES","cold":"YES","storage":"Refrigerated","img":[["assets/img/694407-0.webp","Display"],["assets/img/694407-nk.webp","Unwrapped rope"],["assets/img/694407-1.webp","Ropes"],["assets/img/694407-2.webp","Display side"],["assets/img/694407-3.webp","Case"]],"desc":"Eight-inch sour bubble gum ropes filled with sour powder, in a 15-count counter display.","flavors":"Watermelon, Mango","unitWt":"0.78 oz (22 g) rope","dispWt":"11.64 oz (330 g) per display","claims":"No artificial colors","vid":["assets/video/video-superhyper.mp4","assets/img/poster-superhyper.webp"]},{"line":"hot","brand":"Super Hyper Hot","name":"5 Gumball Tube","shape":"tube","pack":"24 tubes per display, 6 displays per case","label":"S.H.Hot 5 GumBalls Assorted 3.5g D 5X24X6","sku":694406,"cat":"Hard Candy & Lollipops","usp":["Extreme Spicy Bubble Gum","Spicy Bubble Gum & Lollipops","Bold & Unexpected Flavor Experience"],"upc":["850087287050"],"gtin":"10850087287286","shelf":18,"net":null,"unit":[4.3,0.8,0.8],"perCase":6,"case":[7.9,9.4,11.8],"caseLb":5.6,"caseCuFt":0.51,"ti":16,"hi":5,"pallet":80,"inner":24,"innerUpc":["850087287289"],"innerDim":[2.6,6.9,4.1],"innerOz":14.8,"origin":"Ecuador","avail":"YES","cold":"YES","storage":"Refrigerated","img":[["assets/img/694406-0.webp","Tubes"],["assets/img/sh-ball-hot-nk.webp","Unwrapped gumball"],["assets/img/694406-1.webp","Display"],["assets/img/694406-2.webp","Back of pack"],["assets/img/694406-3.webp","Case"]],"desc":"Spicy bubble gum filled with spicy powder. Five pieces per tube in assorted flavors.","flavors":"Mango, Watermelon, Passion Fruit","unitWt":"0.62 oz (17.5 g) tube","dispWt":"14.82 oz (420 g) per display","vid":["assets/video/video-superhyper.mp4","assets/img/poster-superhyper.webp"]},{"line":"hot","brand":"Super Hyper Hot","name":"XL Gumballs, 12-Count Bag","shape":"bag","pack":"12 bags per case","label":"S. H Hot GumBalls Assorted 8.2g S x12x12","sku":694373,"cat":"Hard Candy & Lollipops","usp":["Extreme Spicy Bubble Gum","Spicy Bubble Gum & Lollipops","Bold & Unexpected Flavor Experience"],"upc":["850087287067"],"gtin":"10850087287415","shelf":18,"net":null,"unit":[2.0,1.6,0.8],"perCase":12,"case":[6.9,7.9,12.6],"caseLb":2.6,"caseCuFt":0.4,"ti":18,"hi":6,"pallet":108,"inner":12,"innerUpc":["850087287418"],"innerDim":[6.3,2.4,5.1],"innerOz":3.5,"origin":"Ecuador","avail":"YES","cold":"YES","storage":"Refrigerated","img":[["assets/img/694373-0.webp","Bag"],["assets/img/sh-xl-hot-nk.webp","Unwrapped gumball"],["assets/img/694373-1.webp","Pieces"],["assets/img/694373-2.webp","Back of bag"],["assets/img/694373-3.webp","Case"]],"desc":"Individually wrapped XL spicy bubble gum with a spicy liquid center, in a resealable stand-up bag.","flavors":"Lime, Passion Fruit, Cherry","unitWt":"12 \u00d7 0.29 oz (8.2 g) pieces, net wt 3.4 oz (98 g)","claims":"No artificial colors","vid":["assets/video/video-superhyper.mp4","assets/img/poster-superhyper.webp"]},{"line":"hot","brand":"Super Hyper Hot","name":"XL Gumballs, 110-Count Jar","shape":"jar","pack":"4 jars per case","label":"S.H.Hot GumBalls Assorted 8.2g J X110X4","sku":694375,"cat":"Hard Candy & Lollipops","usp":["Extreme Spicy Bubble Gum","Spicy Bubble Gum & Lollipops","Bold & Unexpected Flavor Experience"],"upc":["850087287067"],"gtin":"10850087287293","shelf":18,"net":null,"unit":[2.0,1.6,0.8],"perCase":4,"case":[9.5,12.6,11.8],"caseLb":8.0,"caseCuFt":0.82,"ti":12,"hi":4,"pallet":48,"inner":110,"innerUpc":["850087287296"],"innerDim":[8.7,5.7,5.9],"innerOz":31.8,"origin":"Ecuador","avail":"YES","cold":"YES","storage":"Refrigerated","img":[["assets/img/694375-0.webp","Jar"],["assets/img/694373-1.webp","Wrapped units"],["assets/img/sh-xl-hot-nk.webp","Unwrapped gumball"],["assets/img/694375-1.webp","Back of jar"],["assets/img/694375-2.webp","Case"]],"desc":"110 individually wrapped XL spicy bubble gum pieces with a spicy liquid center, in a countertop jar.","flavors":"Lime, Passion Fruit, Cherry","unitWt":"110 \u00d7 0.29 oz (8.2 g) pieces, net wt 31.8 oz (902 g)","claims":"No artificial colors","vid":["assets/video/video-superhyper.mp4","assets/img/poster-superhyper.webp"]},{"line":"hot","brand":"Super Hyper Hot","name":"Lollipops, 6-Count Bag","shape":"pop","pack":"12 bags per case","label":"S.H. Hot Lollipop Assorted 18g S X6X12","sku":694376,"cat":"Hard Candy & Lollipops","usp":["Extreme Spicy Bubble Gum","Spicy Bubble Gum & Lollipops","Bold & Unexpected Flavor Experience"],"upc":["850087287388"],"gtin":"10850087287392","shelf":18,"net":null,"unit":[1.1,1.1,3.8],"perCase":12,"case":[6.9,7.9,12.6],"caseLb":2.9,"caseCuFt":0.4,"ti":18,"hi":6,"pallet":108,"inner":6,"innerUpc":["850087287395"],"innerDim":[6.3,2.4,5.1],"innerOz":3.8,"origin":"Ecuador","avail":"YES","cold":"YES","storage":"Refrigerated","img":[["assets/img/694376-0.webp","Bag"],["assets/img/694376-nk.webp","Unwrapped lollipops"],["assets/img/694376-1.webp","Lollipops"],["assets/img/694376-2.webp","Case"]],"desc":"Spicy lollipops filled with spicy bubble gum, in a resealable stand-up bag.","flavors":"Strawberry, Mango","unitWt":"6 \u00d7 0.63 oz (18 g) lollipops, net wt 3.8 oz (108 g)","vid":["assets/video/video-superhyper.mp4","assets/img/poster-superhyper.webp"]},{"line":"hot","brand":"Super Hyper Hot","name":"8 in Gum Rope","shape":"stick","pack":"15 ropes per display, 8 displays per case","label":"S.H Hot 8in GumStick Assorted 22g D X15X8","sku":694408,"cat":"Hard Candy & Lollipops","usp":["Extreme Spicy Bubble Gum","Spicy Bubble Gum & Lollipops","Bold & Unexpected Flavor Experience"],"upc":["850087287081"],"gtin":"20850087287313","shelf":12,"net":null,"unit":[9.1,0.6,0.6],"perCase":8,"case":[7.9,9.4,11.8],"caseLb":5.8,"caseCuFt":0.51,"ti":16,"hi":5,"pallet":80,"inner":15,"innerUpc":["850087287319"],"innerDim":[9.4,2.2,2.8],"innerOz":11.6,"origin":"Ecuador","avail":"YES","cold":"YES","storage":"Refrigerated","img":[["assets/img/694408-0.webp","Display"],["assets/img/694408-nk.webp","Unwrapped rope, lime"],["assets/img/694408-nk2.webp","Unwrapped rope, passion fruit"],["assets/img/694408-1.webp","Ropes"],["assets/img/694408-2.webp","Display side"],["assets/img/694408-3.webp","Case"]],"desc":"Eight-inch spicy bubble gum ropes filled with spicy powder, in a 15-count counter display.","flavors":"Lime, Passion Fruit, Cherry","unitWt":"0.78 oz (22 g) rope","dispWt":"11.64 oz (330 g) per display","claims":"No artificial colors","vid":["assets/video/video-superhyper.mp4","assets/img/poster-superhyper.webp"]},{"line":"drlook","brand":"Dr. Look","name":"Sour Licker, Kicker, Pointer","shape":"pointer","pack":"12 per display, 6 displays per case","label":"Dr. Look Sour Licker, Kicker, Pointer Candy with Powder x12x6","sku":694380,"cat":"Hard Candy & Lollipops","usp":["Novelty Candy","Interactive Candy Experience","Innovative & Fun Candy Formats"],"upc":["850087287098"],"gtin":"10850087287323","shelf":12,"net":null,"unit":[4.3,1.2,1.2],"perCase":6,"case":[9.4,11.8,15.7],"caseLb":6.3,"caseCuFt":1.02,"ti":9,"hi":4,"pallet":36,"inner":12,"innerUpc":["850087287326"],"innerDim":[4.1,11.0,3.7],"innerOz":16.9,"origin":"Ecuador","avail":"YES","cold":"YES","storage":"Refrigerated","img":[["assets/img/694380-0.webp","Units"],["assets/img/694380-nk.webp","Sour Kicker"],["assets/img/694380-nk2.webp","Sour Licker"],["assets/img/694380-nk3.webp","Sour Pointer"],["assets/img/694380-1.webp","Display"],["assets/img/694380-2.webp","Back of pack"],["assets/img/694380-3.webp","Case"]],"desc":"Hard candy shaped like a tongue, a foot and a finger, dipped into its own sour powder. Three characters, one display.","flavors":"Assorted","unitWt":"1.41 oz (40 g)","vid":["assets/video/video-drlook-en.mp4","assets/img/poster-drlook-en.webp"]},{"line":"drlook","brand":"Dr. Look","name":"Slime Liquid Candy","shape":"slime","pack":"12 per display, 6 displays per case","label":"Dr.Look Slime Candy x12x6","sku":694381,"cat":"Novelty Candy","usp":["Novelty Candy","Interactive Candy Experience","Innovative & Fun Candy Formats"],"upc":["850087287104"],"gtin":"10850087287330","shelf":18,"net":null,"unit":[2.4,1.3,1.3],"perCase":6,"case":[7.9,9.4,11.8],"caseLb":4.8,"caseCuFt":0.51,"ti":16,"hi":5,"pallet":80,"inner":12,"innerUpc":["850087287333"],"innerDim":[2.4,6.0,4.6],"innerOz":12.7,"origin":"Ecuador","avail":"YES","cold":"YES","storage":"Refrigerated","img":[["assets/img/694381-0.webp","Units"],["assets/img/694381-nk.webp","Opened"],["assets/img/694381-1.webp","Display"],["assets/img/694381-2.webp","Back of pack"],["assets/img/694381-3.webp","Case"]],"desc":"Squeezable liquid candy with a flip cap. Open, dip, enjoy.","flavors":"Strawberry, Grape, Blueberry","unitWt":"1.06 oz (30 g)","ingr":"Corn syrup, sugar, citric acid, artificial flavors, sodium benzoate and potassium sorbate (preservatives), artificial colors (Red 40, Blue 1 by flavor). Made on equipment that also processes soy.","vid":["assets/video/video-slime.mp4","assets/img/poster-slime.webp"]},{"line":"drlook","brand":"Dr. Look","name":"Chocotwister","shape":"twister","pack":"12 per display, 6 displays per case","label":"Dr. Look Chocotwister x12x6","sku":694382,"cat":"Novelty Candy","usp":["Novelty Candy","Interactive Candy Experience","Innovative & Fun Candy Formats"],"upc":["850087287111"],"gtin":"10850087287347","shelf":18,"net":null,"unit":[4.1,2.6,1.2],"perCase":6,"case":[9.4,11.8,15.7],"caseLb":5.6,"caseCuFt":1.02,"ti":9,"hi":4,"pallet":36,"inner":12,"innerUpc":["850087287340"],"innerDim":[5.1,8.9,5.1],"innerOz":14.8,"origin":"Ecuador","avail":"YES","cold":"YES","storage":"Refrigerated","img":[["assets/img/694382-0.webp","Unit"],["assets/img/694382-nk.webp","Cream out"],["assets/img/694382-1.webp","Display"],["assets/img/694382-2.webp","Back of pack"],["assets/img/694382-3.webp","Case"]],"desc":"Cocoa cream candy. Twist Dr. Look's feet and the cream comes out through his head.","flavors":"Cocoa cream","unitWt":"1.23 oz (35 g)","ingr":"Sugar, vegetable oil (palm and sunflower), whole milk powder, cocoa powder, soy lecithin, vanillin (artificial flavor), potassium sorbate and sodium benzoate (preservatives). Contains milk and soy. Made on equipment that also processes peanuts, tree nuts, sesame, wheat and egg.","vid":["assets/video/video-chocotwister.mp4","assets/img/poster-chocotwister.webp"]},{"line":"drlook","brand":"Dr. Look","name":"Mixed Floor Shipper","shape":"shipper","pack":"144 units per shipper, 24 shippers per pallet","label":"Dr. Look Shipper","sku":694383,"cat":"Novelty Candy","usp":["Novelty Candy","Interactive Candy Experience","Innovative & Fun Candy Formats"],"upc":["850087287111","850087287098","850087287104"],"gtin":"850087287432","shelf":12,"net":null,"unit":null,"perCase":1,"case":[27.2,12.8,15.5],"caseLb":11.5,"caseCuFt":3.11,"ti":8,"hi":3,"pallet":24,"inner":144,"innerUpc":["850087287326","850087287333","850087287340"],"innerDim":null,"innerOz":null,"origin":"Ecuador","avail":"YES","cold":"NO","storage":null,"img":[["assets/img/694383-0.webp","Floor shipper"]],"desc":"Ready-to-sell floor display stocked with Dr. Look Sour Licker/Kicker/Pointer, Slime and Chocotwister.","flavors":"Assorted Dr. Look SKUs","unitWt":null,"vid":["assets/video/video-drlook-en.mp4","assets/img/poster-drlook-en.webp"]}];
+// Pricing requests go to the site's Google Apps Script (google-apps-script/Code.gs), which emails jluidvinovsky@confiteca.com for inquiry 'b2b-usa'
+const FORM_URL='https://script.google.com/macros/s/AKfycbyLCGTgvzux_pQrB-oUUZRtLvISxattQuiIaM9DGesH4SzYVz-TH_jqTJNRojhwnyyD/exec';
+const LINES={
+  drlook:{name:'Dr. Look',logo:'assets/img/logo-drlook.webp',tab:'t-drlook',intro:'Candy you lick, dip and twist, from Dr. Look\'s lab at Confiteca. Three interactive formats plus a mixed floor shipper, ready to ship.'},
+  sour:{name:'Super Hyper Sour',logo:'assets/img/logo-sour.webp',tab:'t-sh',intro:'Extreme sour bubble gum and lollipops filled with sour powder. Five formats, from 5-piece tubes to 110-count jars, ready to ship.'},
+  hot:{name:'Super Hyper Hot',logo:'assets/img/logo-hot.webp',tab:'t-sh',intro:'Extreme spicy bubble gum and lollipops with spicy powder and liquid centers. Five formats, from 5-piece tubes to 110-count jars, ready to ship.'}
+};
+const ROUTES={'dr-look':'drlook',sour:'sour',hot:'hot',superhyper:'sour'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dims=a=>a&&a[0]!=null?a.join(' × ')+' in':'n/a';
+const $=id=>document.getElementById(id);
+
+// UPC-A barcode (real, scannable)
+const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+const R=L.map(s=>[...s].map(b=>b==='1'?'0':'1').join(''));
+function upc(code){
+  if(!/^\d{12}$/.test(code))return '';
+  const d=[...code].map(Number);
+  const bits='101'+d.slice(0,6).map(n=>L[n]).join('')+'01010'+d.slice(6).map(n=>R[n]).join('')+'101';
+  let x=0,r='';
+  for(let i=0;i<bits.length;i++){if(bits[i]==='1'){let w=1;while(bits[i+1]==='1'){w++;i++}r+=`<rect x="${i-w+1}" width="${w}" height="${(i<3||i>91||(i>44&&i<50))?50:44}"/>`}}
+  return `<svg viewBox="0 0 95 50" preserveAspectRatio="none" aria-hidden="true">${r}</svg>`;
+}
+const bcFig=(code,cap)=>`<figure>${upc(code)}<figcaption>${esc(code)}<br>${esc(cap)}</figcaption></figure>`;
+
+// Hero line-up: [sku, image index, x%, bottom%, width%, rotate deg, z, floating]
+const STAGE={
+  sour:[[694407,0,14,18,18,-7,1],[694362,0,31,10,27,-9,2],[694364,0,54,12,37,0,3],[694365,0,78,12,27,9,2],[694405,0,58,-4,40,-7,5],[694365,1,86,64,19,16,4,1],[694362,1,14,68,21,-14,4,1]],
+  hot:[[694408,0,14,18,18,-7,1],[694373,0,31,10,27,-9,2],[694375,0,54,12,37,0,3],[694376,0,78,12,27,9,2],[694406,0,58,-4,40,-7,5],[694376,1,86,64,19,16,4,1],[694373,1,14,68,21,-14,4,1]],
+  drlook:[[694383,0,89,20,14,4,1],[694380,0,22,3,38,-5,3],[694382,0,50,2,25,0,4],[694381,0,77,2,34,5,3]]
+};
+function shelf(){
+  const bg=cur==='drlook'?'<div class="lab"></div>':'<div class="glow"></div><div class="floor"></div>';
+  return bg+STAGE[cur].map(([sku,ix,x,y,w,r,z,fl],i)=>{const p=P.find(q=>q.sku===sku);return `<button type="button" class="it${fl?' fl':''}" data-sku="${sku}" style="--x:${x}%;--y:${y}%;--w:${w}%;--r:${r}deg;--z:${z};--d:${i*90}ms" aria-label="${esc(p.name)}, view details"><img src="${esc(p.img[ix][0])}" alt=""><span class="tag">${esc(p.name)}</span></button>`}).join('');
+}
+
+function card(p){
+  const units=p.upc.map((c,i)=>bcFig(c,p.upc.length>1?'Contents UPC '+(i+1):'Unit UPC')).join('');
+  const vt=p.vid?`<button type="button" class="vt" data-vid="${esc(p.vid[0])}" data-poster="${esc(p.vid[1])}" aria-pressed="false" aria-label="Play product video"><img src="${esc(p.vid[1])}" alt="" loading="lazy"></button>`:'';
+  const thumbs=p.img.length>1||p.vid?`<div class="thumbs">${p.img.map(([src,lab],i)=>`<button type="button" data-img="${esc(src)}" data-alt="${esc(p.name+', '+lab)}" aria-pressed="${i===0}" aria-label="Show ${esc(lab.toLowerCase())}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join('')}${vt}</div>`:'';
+  const chips=[p.flavors&&p.flavors!=='Assorted'?p.flavors:null,p.claims].filter(Boolean).map(c=>`<span>${esc(c)}</span>`).join('');
+  return `<article class="card" id="sku-${p.sku}"><div class="shot"><img src="${esc(p.img[0][0])}" alt="${esc(p.name+', '+p.img[0][1])}" loading="lazy"></div>${thumbs}<div class="body">
+  <h3>${esc(p.name)}</h3><p class="lbl">${esc(p.label)}</p>
+  <p class="desc">${esc(p.desc)}</p>
+  ${chips?`<div class="chips">${chips}</div>`:''}
+  <p class="pack">${esc(p.pack)}</p>
+  <dl class="kv"><dt>SKU</dt><dd>${esc(p.sku)}</dd>${p.unitWt?`<dt>Unit</dt><dd>${esc(p.unitWt)}</dd>`:''}${p.dispWt?`<dt>Display</dt><dd>${esc(p.dispWt)}</dd>`:''}<dt>Shelf life</dt><dd>${esc(p.shelf)} months</dd><dt>Pallet</dt><dd>${esc(p.pallet)} cases</dd></dl>
+  <div class="bc">${units}</div>
+  <details><summary>Full specs</summary>
+    ${p.ingr?`<h4>Ingredients</h4><p class="ingr">${esc(p.ingr)}</p>`:''}
+    <h4>Unit</h4><dl class="kv"><dt>Dimensions</dt><dd>${dims(p.unit)}</dd><dt>Category</dt><dd>${esc(p.cat)}</dd></dl>
+    <h4>Inner pack</h4><dl class="kv"><dt>Units</dt><dd>${esc(p.inner)}</dd><dt>UPC</dt><dd>${p.innerUpc.map(esc).join('<br>')}</dd><dt>Dimensions</dt><dd>${dims(p.innerDim)}</dd>${p.innerOz?`<dt>Weight</dt><dd>${p.innerOz} oz</dd>`:''}</dl>
+    <h4>Case</h4><dl class="kv"><dt>Inner packs per case</dt><dd>${esc(p.perCase)}</dd><dt>Case GTIN</dt><dd>${esc(p.gtin)}</dd><dt>Dimensions</dt><dd>${dims(p.case)}</dd><dt>Weight</dt><dd>${p.caseLb} lb</dd><dt>Cube</dt><dd>${p.caseCuFt} cu ft</dd></dl>
+    <h4>Pallet and handling</h4><dl class="kv"><dt>Ti × Hi</dt><dd>${p.ti} × ${p.hi} = ${p.pallet}</dd><dt>Storage</dt><dd>Cool, dry place</dd><dt>Made in</dt><dd>${esc(p.origin)}</dd><dt>US distributor</dt><dd>Mazuma Trading Co.</dd></dl>
+  </details></div></article>`;
+}
+
+const COLS=[['SKU',p=>p.sku],['Unit UPC',p=>p.upc.join(' / ')],['Case GTIN',p=>p.gtin],['Units / inner',p=>p.inner],['Inners / case',p=>p.perCase],['Case H × W × D (in)',p=>p.case.join(' × ')],['Case lb',p=>p.caseLb],['Cube (cu ft)',p=>p.caseCuFt],['Ti',p=>p.ti],['Hi',p=>p.hi],['Cases / pallet',p=>p.pallet],['Shelf life (mo)',p=>p.shelf]];
+let cur='drlook';
+const rows=()=>P.filter(p=>p.line===cur);
+
+function render(){
+  const ln=LINES[cur],items=rows();
+  document.body.dataset.line=cur;
+  for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-selected',t.id===ln.tab);
+  $('flav').hidden=cur==='drlook';
+  for(const b of $('flav').children)b.setAttribute('aria-pressed',ROUTES[b.dataset.go]===cur);
+  $('hLogo').src=ln.logo;$('hLogo').alt=ln.name;$('hIntro').textContent=ln.intro;
+  const sl=[...new Set(items.map(p=>p.shelf))].sort((a,b)=>a-b);
+  $('hFacts').innerHTML=[['SKUs',items.length],['Shelf life',sl.join('–')+' months'],['Made in',items[0].origin],['Availability','Ships now']].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  $('hUsp').innerHTML=items[0].usp.map(u=>`<li>${esc(u)}</li>`).join('');
+  $('shelf').innerHTML=shelf();
+  $('pTitle').textContent=ln.name+' line';
+  $('grid').innerHTML=items.map(card).join('');
+  $('tbl').innerHTML=`<thead><tr><th>Item</th>${COLS.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${items.map(p=>`<tr><td>${esc(p.name)}</td>${COLS.map(c=>`<td>${esc(c[1](p))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+function route(){cur=ROUTES[location.hash.slice(1)]||cur;render()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}const it=e.target.closest('.it');if(it){const c=document.getElementById('sku-'+it.dataset.sku);if(c){c.scrollIntoView({behavior:'smooth',block:'start'});c.animate([{boxShadow:'0 0 0 4px var(--brand2)'},{boxShadow:'0 0 0 0 transparent'}],{duration:1600})}return}const th=e.target.closest('[data-img],[data-vid]');if(th){const c=th.closest('.card'),shot=c.querySelector('.shot');if(th.dataset.vid){shot.innerHTML='';const v=document.createElement('video');v.src=th.dataset.vid;v.poster=th.dataset.poster;v.controls=true;v.playsInline=true;v.autoplay=true;v.muted=true;v.setAttribute('aria-label','Product video');shot.appendChild(v)}else{shot.innerHTML='';const im=document.createElement('img');im.src=th.dataset.img;im.alt=th.dataset.alt;shot.appendChild(im)}for(const b of c.querySelectorAll('[data-img],[data-vid]'))b.setAttribute('aria-pressed',b===th)}});
+addEventListener('hashchange',route);
+
+$('f-skus').innerHTML='<legend>SKUs of interest</legend>'+P.map(p=>`<label><input type="checkbox" name="sku" value="${p.sku}"> ${esc(p.brand+' '+p.name)}</label>`).join('');
+
+async function copy(text,btn){try{await navigator.clipboard.writeText(text);const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1600)}catch(err){btn.textContent='Copy blocked, select the text instead'}}
+$('copyCsv').addEventListener('click',e=>{const q=v=>`"${String(v).replace(/"/g,'""')}"`;const csv=[['Brand','Item',...COLS.map(c=>c[0])].map(q).join(','),...rows().map(p=>[p.brand,p.name,...COLS.map(c=>c[1](p))].map(q).join(','))].join('\n');copy(csv,e.currentTarget)});
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const miss=['name','company','email'].filter(k=>!String(f.get(k)||'').trim());
+  if(miss.length||!$('f-email').checkValidity()){$('ferr').textContent='Add your name, company and a valid work email.';return}
+  $('ferr').textContent='';
+  const skus=f.getAll('sku').map(s=>{const p=P.find(x=>String(x.sku)===s);return `  ${p.brand} ${p.name} (SKU ${p.sku})`});
+  const msg=`${f.get('want')} request\nBusiness type: ${f.get('type')}${f.get('stores')?'\nStores: '+f.get('stores'):''}\nSKUs of interest:\n${skus.join('\n')||'  Not specified'}${f.get('notes')?'\n\nNotes: '+f.get('notes'):''}`;
+  $('sum').textContent=`${f.get('name')}, ${f.get('company')} <${f.get('email')}>\n${msg}`;
+  const nm=String(f.get('name')).trim().split(/\s+/);
+  const body=new URLSearchParams({inquiry:'b2b-usa',firstName:nm[0]||'',lastName:nm.slice(1).join(' '),email:f.get('email'),company:f.get('company'),country:'US',phone:'',message:msg,language:'en',page_url:location.href,timestamp:new Date().toISOString()});
+  const btn=$('sendBtn');btn.disabled=true;btn.textContent='Sending…';
+  fetch(FORM_URL,{method:'POST',mode:'no-cors',body}).then(()=>{
+    $('doneTitle').textContent='Request sent.';$('doneText').textContent='Our US sales team will reply to your work email within 2 business days. A copy of your request is below.';
+    e.target.querySelectorAll('input,select,textarea').forEach(el=>{if(el.type==='checkbox')el.checked=false;else if(el.tagName!=='SELECT')el.value=''});
+  }).catch(()=>{
+    $('doneTitle').textContent='We could not send your request.';$('doneText').textContent='Check your connection and try again, or copy the request below and email it to jluidvinovsky@confiteca.com.';
+  }).finally(()=>{btn.disabled=false;btn.textContent='Send request';$('done').classList.add('on')});
+});
+$('copySum').addEventListener('click',e=>copy($('sum').textContent,e.currentTarget));
+route();
+}
+</script>
+</body>
+</html>
